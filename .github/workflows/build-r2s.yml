@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - upgrade-openwrt-25.12
+      - test/openwrt-25.12.7
   pull_request:
     branches:
       - upgrade-openwrt-25.12
