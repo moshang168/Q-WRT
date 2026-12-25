@@ -16,4 +16,6 @@ for package in kmod-tun kmod-nf-conntrack-netlink; do
 	fi
 done
 
+bash scripts/ci/verify-uhttpd-version.sh "$manifest"
+
 echo "Verified OpenClash kernel modules in $manifest"

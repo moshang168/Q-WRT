@@ -8,15 +8,17 @@ manifest="$(find "$image_dir" -maxdepth 1 -type f -name '*friendlyarm_nanopi-r2s
 [[ -n "$image" && -s "$image" ]] || { echo "Missing non-empty NanoPi R2S sysupgrade image" >&2; exit 1; }
 [[ -n "$manifest" && -s "$manifest" ]] || { echo "Missing NanoPi R2S package manifest" >&2; exit 1; }
 
-for package in dropbear dnsmasq firewall4 kmod-tun kmod-nf-conntrack-netlink kmod-usb-net-rtl8152 luci luci-ssl luci-i18n-base-zh-cn; do
+for package in dropbear dnsmasq firewall4 kmod-tun kmod-nf-conntrack-netlink kmod-usb-net-rtl8152 luci luci-ssl luci-i18n-base-zh-cn uhttpd uhttpd-mod-ubus; do
   if ! awk -v package="$package" '$1 == package { found = 1 } END { exit !found }' "$manifest"; then
     echo "Required package is missing from the R2S firmware manifest: $package" >&2
     exit 1
   fi
 done
 
-grep -q 'VERSION_NUMBER:.*25\.12\.6' include/version.mk || {
-  echo "Source tree is not based on OpenWrt 25.12.6" >&2
+bash scripts/ci/verify-uhttpd-version.sh "$manifest"
+
+grep -q 'VERSION_NUMBER:.*25\.12\.7' include/version.mk || {
+  echo "Source tree is not based on OpenWrt 25.12.7" >&2
   exit 1
 }
 

@@ -20,6 +20,8 @@ concurrency:
 
 jobs:
   build-push-containers:
+    # Upstream-only registry publishing; never publish containers from Q-WRT test branches.
+    if: github.repository_owner == 'openwrt'
     name: Build and Push all prebuilt containers
     permissions:
       contents: read

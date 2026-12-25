@@ -1,3 +1,7 @@
+# Test candidate: releases disabled
+
+The 25.12.7 candidate builds Actions artifacts only. Do not restore the automatic release job until the R2S spare-card test and release approval. The previous production workflow is described below for reference.
+
 # Automatic firmware releases
 
 Pushes to `upgrade-openwrt-25.12` build x86_64 and NanoPi R2S firmware independently. Once both builds for the same source commit succeed, the release helper packages each target output directory as a `.tar.gz` bundle, generates a `SHA256SUMS` file for the bundles, and publishes one GitHub Release tagged `q-wrt-<full-commit-sha>`.
