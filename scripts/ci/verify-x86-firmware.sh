@@ -9,13 +9,18 @@ manifest="$(find "$image_dir" -maxdepth 1 -type f -name '*generic.manifest' -pri
 	exit 1
 }
 
-for package in kmod-tun kmod-nf-conntrack-netlink; do
+for package in dropbear dnsmasq firewall4 kmod-tun kmod-nf-conntrack-netlink luci luci-ssl luci-i18n-base-zh-cn uhttpd uhttpd-mod-ubus; do
 	if ! awk -v package="$package" '$1 == package { found = 1 } END { exit !found }' "$manifest"; then
-		echo "Required OpenClash kernel module is missing from the x86_64 firmware manifest: $package" >&2
+		echo "Required package is missing from the x86_64 firmware manifest: $package" >&2
 		exit 1
 	fi
 done
 
 bash scripts/ci/verify-uhttpd-version.sh "$manifest"
 
-echo "Verified OpenClash kernel modules in $manifest"
+grep -q 'VERSION_NUMBER:.*25\.12\.7' include/version.mk || {
+  echo "Source tree is not based on OpenWrt 25.12.7" >&2
+  exit 1
+}
+
+echo "Verified required LuCI, HTTPS, Chinese localization, SSH, DHCP, firewall and OpenClash kernel modules in $manifest"
